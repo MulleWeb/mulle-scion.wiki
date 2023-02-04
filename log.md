@@ -1,0 +1,11 @@
+the log command can be useful for debugging. It doesn't generate output text 
+like `{{` `}}`, but instead writes the value of it's expression to
+stderr.
+
+So you will only see the output of log in your logfiles or stderr.
+
+#### Example
+```
+```
+
+

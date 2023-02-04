@@ -1,0 +1,23 @@
+``includes`` predicatably reads in another file. It's like copy/paste but
+MulleScion does the work for you. The contents are parsed just like
+any regular template text.
+
+There is a special ``includes verbatim``. It reads the contents of
+a file but doesn't parse it.
+
+Here we include the file **set.scion** and have the comments parsed away
+
+#### Example 1
+```
+Here is just some plaintext and an expression
+```
+
+and the file included verbatim
+
+#### Example 2
+```
+{% block demo %}
+Here is just some plaintext and {{ @"an expression" }}
+{% endblock %}```
+
+``includes`` can't be used in multi-line statements.
