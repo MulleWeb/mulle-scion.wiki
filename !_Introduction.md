@@ -44,6 +44,7 @@ expression. The expresssion is evaluated and the resulting value is added to
 the output.
 
 #### Example 1
+
 ```
 name={{ name }}
 ```
@@ -57,6 +58,7 @@ name=VfL Bochum 1848
 Expressions can be postprocessed with pipes.
 
 #### Example 2
+
 ```
 when={{ name | lowercaseString }}
 ```
@@ -72,6 +74,7 @@ pipe is substituted for self in the right side.
 
 
 #### Example 3
+
 ```
 when={{ name | [self stringByReplacingOccurrencesOfString:@" 1848" withString:@""] }}
 ```
@@ -87,6 +90,7 @@ when=VfL Bochum
 As that can become unwieldy, you can use a ``define`` to make common calls nicer to read.
 
 #### Example 4
+
 ```
 {% define no1848 = [self stringByReplacingOccurrencesOfString:@" 1848"
                                                    withString:@""] %}
@@ -106,6 +110,7 @@ collections just like **NSEnumerator** (it is in an **NSEnumerator** internally 
 
 
 #### Example 5
+
 ```
 The bag contains {{ bag.@count }} entries
 {% if defined( "bag") %}
@@ -135,6 +140,7 @@ be written equivalently as
 
 
 #### Example 6
+
 ```
 The bag contains {{ bag.@count }} entries
 {%

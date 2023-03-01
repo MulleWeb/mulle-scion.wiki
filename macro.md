@@ -7,6 +7,7 @@ again from TWIG in that there is no *imports* facility.
 
 
 #### Example 1
+
 ```
 {# a macro by itself, produces no output #}
 {% macro whatever( text) %}

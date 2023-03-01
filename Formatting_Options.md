@@ -1,4 +1,5 @@
 #### Example 1
+
 ```
 {%
    [NSDateFormatter setDefaultFormatterBehavior:1000]
@@ -16,6 +17,7 @@ Output:
 ```
 
 #### Example 2
+
 ```
 {% MulleScionNumberFormat = @"#0.00" %}
 {{ [NSNumber numberWithDouble:0.1234] }}
