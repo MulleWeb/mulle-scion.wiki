@@ -46,9 +46,10 @@ EOF
                r_make_tmp_file "expand-scion"
                tmpfile="${RVAL}"
                redirect_exekutor "${tmpfile}" printf "%s\n" "${text}"
-               exekutor mulle-scion -I . "${tmpfile}" properties.plist
+               text="`exekutor mulle-scion -I . "${tmpfile}" properties.plist`"
                rm "${tmpfile}"
 
+               printf "%s\n" "${text}"
                printf "\`\`\`\n"
                mode='echo'
                ;;

@@ -66,7 +66,8 @@ formatting of common output, like lists with parentheses and commas. Here
 Output:
 
 ```
-[1/2/3]```
+[1/2/3]
+```
 
 #### Example 3
 
@@ -124,7 +125,8 @@ for example:
 Output:
 
 ```
--[[1,2]-[3,4]]```
+-[[1,2]-[3,4]]
+```
 
 If the array over which to iterate in the `for` loop is empty, you can detect
 this by using `elsefor`. Here is a more complex example, that lists the

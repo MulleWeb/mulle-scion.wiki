@@ -14,7 +14,8 @@ override blocks in the "extended" file.
 Output:
 
 ```
-Like so my block```
+Like so my block
+```
 
 A `block` can share its identifier with another block, but this is more often than not a mistake :)
 
@@ -27,7 +28,8 @@ A `block` can share its identifier with another block, but this is more often th
 Output:
 
 ```
-Like this is so my other block```
+Like this is so my other block
+```
 
 Can `block`/`endblock` be used in multi-line statements ? Preferably not.
 

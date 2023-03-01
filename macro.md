@@ -18,6 +18,7 @@ Here is some {{ text}}.
 Output:
 
 ```
+
 ```
 
 #### Example 2
@@ -56,7 +57,6 @@ Output:
    <tr><td >Bochum</td></tr>
    <tr><td >1848</td></tr>
 </table>
-
 ```
 
 #### Example 4

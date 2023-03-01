@@ -23,7 +23,8 @@ General rule: After an ``extends``, there should be only other ``extends``and
 Output:
 
 ```
-<blockquote>We override the contents</blockquote>```
+<blockquote>We override the contents</blockquote>
+```
 
 The example shows how anything besides `block` and `extends` statements get
 ignored. Because of the `extends` in Example 1, the example won't even show. And

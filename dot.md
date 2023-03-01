@@ -32,6 +32,7 @@ that you can interpose arbitrary objects
 Output:
 
 ```
-VfL Bochum 1848```
+VfL Bochum 1848
+```
 
 <cite>See [properties.plist](properties.plist) for the values used in this example.</cite>

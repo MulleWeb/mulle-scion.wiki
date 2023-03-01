@@ -34,7 +34,8 @@ Output:
 ```
 {% block demo %}
 Here is just some plaintext and {{ @"an expression" }}
-{% endblock %}```
+{% endblock %}
+```
 
 ``includes`` can't be used in multi-line statements.
 
@@ -56,6 +57,7 @@ Output:
 ```
 {% block demo %}
 Here is just some plaintext and {{ @"an expression" }}
-{% endblock %}```
+{% endblock %}
+```
 
 
