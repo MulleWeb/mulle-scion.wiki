@@ -1,5 +1,18 @@
 #### Example
 ```
+[{% verbatim %}[
+This just grabs all data between "{% verbatim %}" and "{% endverbatim %}" and
+doesn't interpret it.
+
+{% if egal  %}
+
+]{% endverbatim %}]
+Back to business: {{ name }}
+```
+
+Output:
+
+```
 [[
 This just grabs all data between "{% verbatim %}" and "{% endverbatim %}" and
 doesn't interpret it.

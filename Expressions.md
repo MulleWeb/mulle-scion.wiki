@@ -1,11 +1,11 @@
-Expressions are used in the following statements: [`if`](if.scion), 
-[`for`](for.scion.scion), [`set`](set.scion), 
-[`while`](for.scion).
+Expressions are used in the following statements: [`if`](if.scion?wrapper=_wrapper.scion), 
+[`for`](for.scion?wrapper=_wrapper.scion), [`set`](set.scion?wrapper=_wrapper.scion), 
+[`while`](for.scion?wrapper=_wrapper.scion).
 
 
 ## Method Call
 
-You can use Objective-C [`[]`](if.scion) method calls.
+You can use Objective-C [`[]`](if.scion?wrapper=_wrapper.scion) method calls.
 
 ## Array
 
@@ -37,11 +37,31 @@ Operator  | Alternative Form | Descriptor
 #### Example 1
 
 ```
+{% if 1 < 2 %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
+
+```
 t
 ```
 
 
 #### Example 2
+
+```
+{% if 1 gt 2 %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
 
 ```
 f
@@ -50,10 +70,30 @@ f
 #### Example 3
 
 ```
+{% if 1 == 2 %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
+
+```
 f
 ```
 
 #### Example 4
+
+```
+{% if 1 ne 2 %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
 
 ```
 t
@@ -61,6 +101,16 @@ t
 
 
 #### Example 5
+
+```
+{% if 1 == 1 ? NO : YES %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
 
 ```
 f

@@ -6,7 +6,7 @@
 
 is  your standard conditional statement.
 
-The [expression](Expressions.scion) `expr` is evaluated and
+The [expression](Expressions.scion?wrapper=_wrapper.scion) `expr` is evaluated and
 if the return value is YES or non-zero or non-nil, the code block after 
 the ``if`` statement is executed until either an ``else`` or ``endif`` 
 is found. 
@@ -16,13 +16,34 @@ any) until ``endif is executed. Normal execution resumes after ``endif``.
 #### Example 1
 
 ```
+{% if YES %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
+
+```
 t
 ```
 
-The boolean operations are limited to ``not`` ``and`` ``or``. Read from left to
-right as there is no precedence. If you need precedence use parentheses.
+The boolean operations are limited to ``not`` ``and`` ``or``. If there
+are possibly ambiguities concerning the precedence of the operators, then you
+need to use parentheses.
 
 #### Example 2
+
+```
+{% if not YES and YES or NO %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
 
 ```
 f
@@ -31,10 +52,26 @@ f
 #### Example 3
 
 ```
+{% if not( YES and (YES or NO)) %}
+t
+{% else %}
+f
+{% endif %}
+```
+
+Output:
+
+```
 f
 ```
 
 #### Example 4
+
+```
+{{ YES ? "yes" : "no" }}/{{ NO ? "yes" : "no" }}
+```
+
+Output:
 
 ```
 yes/no

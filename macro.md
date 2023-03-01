@@ -8,9 +8,25 @@ again from TWIG in that there is no *imports* facility.
 
 #### Example 1
 ```
+{# a macro by itself, produces no output #}
+{% macro whatever( text) %}
+Here is some {{ text}}.
+{% endmacro %}
+```
+
+Output:
+
+```
 ```
 
 #### Example 2
+
+```
+This value {{ list }} is from the properties file
+```
+
+Output:
+
 ```
 This value (
     "0 (value)",
@@ -19,6 +35,20 @@ This value (
 ```
 
 #### Example 3
+
+```
+{% macro table( border, cellpadding, list) %}
+<table border="{{border}}" cellpadding="{{ cellpadding }}">
+ {% for i in list %}
+   <tr><td >{{ i }}</td></tr>
+ {% endfor %}
+</table>
+{% endmacro %}
+{{ table( 1, 10, @( @"VfL", @"Bochum", @"1848")) }}
+```
+
+Output:
+
 ```
 <table border="1" cellpadding="10">
    <tr><td >VfL</td></tr>
@@ -29,6 +59,13 @@ This value (
 ```
 
 #### Example 4
+
+```
+And {{ list }} should now be as before the macro expansion
+```
+
+Output:
+
 ```
 And (
     "0 (value)",

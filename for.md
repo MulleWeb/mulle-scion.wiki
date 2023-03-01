@@ -1,9 +1,17 @@
-A for statement iterates over an [expression](Expressions), 
+A for statement iterates over an [expression](Expressions?wrapper=_wrapper.scion), 
 which is typically an array,
 
 This is an example of a ``for`` loop over an array.
 
 #### Example 1
+```
+{% for item in @( "a", @"b", @"c") %}
+<b>{{ item }}</b>
+{% endfor %}
+```
+
+Output:
+
 ```
 <b>a</b>
 <b>b</b>
@@ -47,9 +55,32 @@ Name                       | Description
 
 #### Example 2
 ```
+{% MulleScionForOpener    = "[" %}
+{% MulleScionForSeparator = "/" %}
+{% MulleScionForCloser    = "]" %}
+{% for item in @( 1, 2, 3 ) %}{{ item#.header }}{{ item }}{{ item#.footer }}{% endfor %}
+```
+
+Output:
+
+```
 [1/2/3]```
 
 #### Example 3
+```
+{%
+   MulleScionForOpener    = "OPEN"
+   MulleScionForSeparator = "SEPA"
+   MulleScionForCloser    = "CLOS"
+%}
+
+{% for item in @( @"a", @"b", @"c") %}
+i={{ item#.i }}, header={{ item#.header }}, footer={{ item#.footer }}, division={{ item#.division }}, modulo={{ item#.modulo }}, isEven={{ item#.isEven }}, isFirst={{ item#.isFirst }}, isLast={{ item#.isLast }}, evenOdd={{ item#.evenOdd }}
+{% endfor %}
+```
+
+Output:
+
 ```
 
 i=0, header=OPEN, footer=SEPA, division=0, modulo=0, isEven=YES, isFirst=YES, isLast=NO, evenOdd=even
@@ -71,6 +102,24 @@ Name                             | Description
 
 #### Example 4
 ```
+{%
+   MulleScionForSubdivisionLength = 2
+   MulleScionForSubdivisionOpener = "-["
+   MulleScionForSubdivisionCloser = "]"
+
+   MulleScionForSeparator         = ","
+   MulleScionForOpener            = "-[["
+   MulleScionForCloser            = "]]"
+
+   for item in @( 1, 2, 3, 4)
+      {{ item#.header }}{{ item }}{{ item#.footer }}
+   endfor
+%}
+```
+
+Output:
+
+```
 -[[1,2]-[3,4]]```
 
 If the array over which to iterate in the `for` loop is empty, you can detect
@@ -79,6 +128,26 @@ available NSTimeZones, also using `elsefor` in case none are available.
 
 
 #### Example 5
+```
+{% MulleScionEven = "#DDDDDD"
+   MulleScionOdd  = "#FFFFFF"
+ %}
+{% for item in [NSTimeZone knownTimeZoneNames] %}
+    {% if item#.isFirst %}
+    <table>
+       <tr><th>TimeZone</th></tr>
+    {% endif %}
+       <tr bgcolor="{{ item#.evenOdd }}"><td>{{ item }}</td></tr>
+    {% if item#.isLast %}
+    </table>
+    {% endif %}
+{% elsefor %}
+Sorry, no timezone info available.
+{% endfor %}
+```
+
+Output:
+
 ```
 Sorry, no timezone info available.
 ```

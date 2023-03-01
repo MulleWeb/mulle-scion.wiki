@@ -4,6 +4,17 @@ Substitution is done during the compile stage of the template.
 
 #### Example 1
 ```
+{% define PC = [self stringByReplacingOccurrencesOfString:@"S04"
+                                               withString:@"***"] %}
+
+{% filter PC %}
+   VfL vs. S04 = 4:0
+{% endfilter %}
+```
+
+Output:
+
+```
 
    VfL vs. *** = 4:0
 ```

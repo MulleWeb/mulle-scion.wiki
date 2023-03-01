@@ -4,6 +4,19 @@ to turn off filtering.
 
 #### Example 1
 ```
+{% filter lowercaseString|capitalizedString %}
+This is filtered and pushed through lowercaseString and then capitalizedString.
+{% filter uppercaseString %}
+Witness how this string not all uppercased, because the filter pipes add up with
+nesting.
+   {% endfilter %}
+back to original.
+{% endfilter %}
+```
+
+Output:
+
+```
 This Is Filtered And Pushed Through Lowercasestring And Then Capitalizedstring.
 Witness How This String Not All Uppercased, Because The Filter Pipes Add Up With
 nesting.
@@ -11,6 +24,14 @@ Back To Original.
 ```
 
 #### Example 2
+```
+{% filter lowercaseString| [[self componentsSeparatedByString:@"/"] componentsJoinedByString:@"-"] %}
+THIS/IS/POSSIBLE
+{% endfilter %}
+```
+
+Output:
+
 ```
 THIS-IS-POSSIBLE
 ```
@@ -21,6 +42,16 @@ the filter ist stateful (like MulleMarkdown), this may not produce an immediate 
 
 #### Example 3
 ```
+{% filter uppercaseString %}
+{% lower=@"lower"
+   upper = filter( lower) %}
+{% endfilter %}
+{{ lower }} becomes {{ upper }}
+```
+
+Output:
+
+```
 lower becomes LOWER
 ```
 
@@ -28,6 +59,15 @@ You can give filter an array of keywords `output` and/or `plaintext` to tell it
 what to filter. The default is both.
 
 #### Example 4
+```
+{% filter uppercaseString, (output) %}
+This won't get filtered, but {{ "this" }}. Convenient to wrap around HTML
+code for example and setting the filter to htmlEscapedString.
+{% endfilter %}
+```
+
+Output:
+
 ```
 This won't get filtered, but THIS. Convenient to wrap around HTML
 code for example and setting the filter to htmlEscapedString.
