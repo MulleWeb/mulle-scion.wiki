@@ -44,6 +44,13 @@ expression. The expresssion is evaluated and the resulting value is added to
 the output.
 
 #### Example 1
+
+```
+name={{ name }}
+```
+
+Output:
+
 ```
 name=VfL Bochum 1848
 ```
@@ -51,6 +58,13 @@ name=VfL Bochum 1848
 Expressions can be postprocessed with pipes.
 
 #### Example 2
+
+```
+when={{ name | lowercaseString }}
+```
+
+Output:
+
 ```
 when=vfl bochum 1848
 ```
@@ -60,6 +74,13 @@ pipe is substituted for self in the right side.
 
 
 #### Example 3
+
+```
+when={{ name | [self stringByReplacingOccurrencesOfString:@" 1848" withString:@""] }}
+```
+
+Output:
+
 ```
 when=VfL Bochum
 ```
@@ -69,6 +90,15 @@ when=VfL Bochum
 As that can become unwieldy, you can use a ``define`` to make common calls nicer to read.
 
 #### Example 4
+
+```
+{% define no1848 = [self stringByReplacingOccurrencesOfString:@" 1848"
+                                                   withString:@""] %}
+when={{ name | no1848 }}
+```
+
+Output:
+
 ```
 when=VfL Bochum
 ```
@@ -80,6 +110,18 @@ collections just like **NSEnumerator** (it is in an **NSEnumerator** internally 
 
 
 #### Example 5
+
+```
+The bag contains {{ bag.@count }} entries
+{% if defined( "bag") %}
+{% for item in [bag allKeys] %}
+   {{ [bag objectForKey:item] }}
+{% endfor %}
+{% endif %}
+```
+
+Output:
+
 ```
 The bag contains 0 entries
    b (value)
@@ -98,6 +140,20 @@ be written equivalently as
 
 
 #### Example 6
+
+```
+The bag contains {{ bag.@count }} entries
+{%
+   if defined( "bag")
+      for item in [bag allKeys]
+         {{ @"   " }} {{ [bag objectForKey:item] }} {{ @"\n" }}
+      endfor
+   endif
+%}
+```
+
+Output:
+
 ```
 The bag contains 0 entries
    b (value)

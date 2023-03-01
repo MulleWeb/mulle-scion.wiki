@@ -120,6 +120,12 @@ main()
       do
          r_extensionless_basename "${file}"
 #         r_url_escaped_path "${file}"
+         case "${RVAL}" in
+            *Introduction*)
+               RVAL="Home"
+            ;;
+         esac
+
          name="${RVAL}.md"
 
          log_info "Creating ${C_RESET_BOLD}${name}"
